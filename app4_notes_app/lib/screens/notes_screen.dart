@@ -17,7 +17,7 @@ class _NotesScreenState extends State<NotesScreen> {
   List<Note> _notes = [];
   bool _isLoading = true;
 
-    String _query = '';
+  String _query = '';
 
   List<Note> get _visibleNotes {
     final query = _query.trim().toLowerCase();
@@ -115,7 +115,7 @@ class _NotesScreenState extends State<NotesScreen> {
           constraints: const BoxConstraints(maxWidth: 600),
           child: Column(
             children: [
-                              Padding(
+              Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: TextField(
                   decoration: const InputDecoration(

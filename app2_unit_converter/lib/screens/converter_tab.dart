@@ -141,11 +141,7 @@ class _ConverterTabState extends State<ConverterTab>
                 icon: const Icon(Icons.swap_vert),
                 tooltip: 'Swap units',
               ),
-              _unitDropdown(
-                'To',
-                _to,
-                (unit) => setState(() => _to = unit),
-              ),
+              _unitDropdown('To', _to, (unit) => setState(() => _to = unit)),
               const SizedBox(height: 24),
               Card(
                 child: Padding(

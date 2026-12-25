@@ -30,10 +30,7 @@ class NoteCard extends StatelessWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 8),
         onTap: onTap,
-        leading: Checkbox(
-          value: note.isDone,
-          onChanged: (_) => onToggleDone(),
-        ),
+        leading: Checkbox(value: note.isDone, onChanged: (_) => onToggleDone()),
         title: Text(
           note.title,
           maxLines: 1,

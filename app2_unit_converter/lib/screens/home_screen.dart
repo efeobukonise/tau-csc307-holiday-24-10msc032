@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'cgpa_tab.dart';
 import 'converter_tab.dart';
 
@@ -19,12 +20,7 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
-          children: [
-            ConverterTab(),
-                        CgpaTab(),
-          ],
-        ),
+        body: const TabBarView(children: [ConverterTab(), CgpaTab()]),
       ),
     );
   }

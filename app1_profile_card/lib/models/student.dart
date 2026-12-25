@@ -28,7 +28,8 @@ const currentStudent = Student(
   matricNumber: '24/10MSC032',
   department: 'Computer Science',
   level: '300 Level',
-  bio: 'Computer Science student, 3D character artist and '
+  bio:
+      'Computer Science student, 3D character artist and '
       'drone show designer based in Lagos.',
   email: 'obukoniseefe8@gmail.com',
   phone: '09061150474',

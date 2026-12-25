@@ -42,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _transactions.sort((a, b) => b.date.compareTo(a.date));
     });
   }
+
   void _deleteTransaction(Transaction transaction) {
     setState(() => _transactions.remove(transaction));
     ScaffoldMessenger.of(context)
@@ -57,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
   }
+
   Future<void> _openAddScreen() async {
     final added = await Navigator.push<Transaction>(
       context,
@@ -117,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
             itemBuilder: (context, index) {
               if (index == 0) return _buildHeader(visible.isEmpty);
               final transaction = visible[index - 1];
-                            return Dismissible(
+              return Dismissible(
                 key: ObjectKey(transaction),
                 direction: DismissDirection.endToStart,
                 background: Container(
