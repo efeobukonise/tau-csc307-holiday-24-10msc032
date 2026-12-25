@@ -6,8 +6,19 @@ void main() {
   runApp(const ProfileApp());
 }
 
-class ProfileApp extends StatelessWidget {
+class ProfileApp extends StatefulWidget {
   const ProfileApp({super.key});
+
+  @override
+  State<ProfileApp> createState() => _ProfileAppState();
+}
+
+class _ProfileAppState extends State<ProfileApp> {
+  bool _isDark = false;
+
+  void _setDarkMode(bool value) {
+    setState(() => _isDark = value);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +26,12 @@ class ProfileApp extends StatelessWidget {
       title: 'Student Digital ID',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.teal),
-      home: const ProfileScreen(),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+      ),
+      themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
+      home: ProfileScreen(isDark: _isDark, onThemeChanged: _setDarkMode),
     );
   }
 }
