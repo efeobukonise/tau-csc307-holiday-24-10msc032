@@ -115,6 +115,17 @@ class _NotesScreenState extends State<NotesScreen> {
           constraints: const BoxConstraints(maxWidth: 600),
           child: Column(
             children: [
+                              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: TextField(
+                  decoration: const InputDecoration(
+                    hintText: 'Search notes',
+                    prefixIcon: Icon(Icons.search),
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (text) => setState(() => _query = text),
+                ),
+              ),
               Expanded(child: _buildList()),
             ],
           ),
