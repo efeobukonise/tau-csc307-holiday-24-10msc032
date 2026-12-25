@@ -13,3 +13,7 @@
 ## App 2: Unit and CGPA Calculator
 
 <img src="app2_unit_converter/screenshots/converter.png" width="250"> <img src="app2_unit_converter/screenshots/cgpa.png" width="250">
+
+## App 3: Expense Tracker
+
+<img src="app3_expense_tracker/screenshots/home.png" width="250"> <img src="app3_expense_tracker/screenshots/add.png" width="250">
