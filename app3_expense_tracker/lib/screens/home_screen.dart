@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/transaction.dart';
+import '../widgets/filter_bar.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/transaction_tile.dart';
 import 'add_transaction_screen.dart';
@@ -14,6 +15,19 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final List<Transaction> _transactions = [];
+  TransactionType? _typeFilter;
+  String _categoryFilter = allCategories;
+
+  List<Transaction> get _visibleTransactions {
+    return _transactions.where((transaction) {
+      final matchesType =
+          _typeFilter == null || transaction.type == _typeFilter;
+      final matchesCategory =
+          _categoryFilter == allCategories ||
+          transaction.category == _categoryFilter;
+      return matchesType && matchesCategory;
+    }).toList();
+  }
 
   double _total(TransactionType type) {
     return _transactions
@@ -21,21 +35,57 @@ class _HomeScreenState extends State<HomeScreen> {
         .fold(0.0, (sum, transaction) => sum + transaction.amount);
   }
 
-  Future<void> _openAddScreen() async {
-    final added = await Navigator.push<Transaction>(
-      context,
-      MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
-    );
-    if (added == null || !mounted) return;
+  void _addTransaction(Transaction transaction) {
     setState(() {
-      _transactions.add(added);
+      _transactions.add(transaction);
       // Newest first.
       _transactions.sort((a, b) => b.date.compareTo(a.date));
     });
   }
 
+  Future<void> _openAddScreen() async {
+    final added = await Navigator.push<Transaction>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+    );
+    if (added != null && mounted) _addTransaction(added);
+  }
+
+  Widget _buildHeader(bool isEmpty) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SummaryCard(
+            income: _total(TransactionType.income),
+            expenses: _total(TransactionType.expense),
+          ),
+          const SizedBox(height: 16),
+          FilterBar(
+            type: _typeFilter,
+            category: _categoryFilter,
+            onTypeChanged: (type) => setState(() => _typeFilter = type),
+            onCategoryChanged: (category) {
+              setState(() => _categoryFilter = category);
+            },
+          ),
+          if (isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 48),
+              child: Text(
+                'No transactions to show',
+                textAlign: TextAlign.center,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final visible = _visibleTransactions;
     return Scaffold(
       appBar: AppBar(title: const Text('Expense Tracker')),
       floatingActionButton: FloatingActionButton.extended(
@@ -46,27 +96,15 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: SummaryCard(
-                  income: _total(TransactionType.income),
-                  expenses: _total(TransactionType.expense),
-                ),
-              ),
-              Expanded(
-                child: _transactions.isEmpty
-                    ? const Center(child: Text('No transactions yet'))
-                    : ListView.builder(
-                        padding: const EdgeInsets.only(bottom: 88),
-                        itemCount: _transactions.length,
-                        itemBuilder: (context, index) => TransactionTile(
-                          transaction: _transactions[index],
-                        ),
-                      ),
-              ),
-            ],
+          child: ListView.builder(
+            padding: const EdgeInsets.only(bottom: 88),
+            // Item 0 is the header, so transactions start at 1.
+            itemCount: visible.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) return _buildHeader(visible.isEmpty);
+              final transaction = visible[index - 1];
+              return TransactionTile(transaction: transaction);
+            },
           ),
         ),
       ),
