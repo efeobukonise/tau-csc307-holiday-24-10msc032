@@ -17,7 +17,15 @@ class _NotesScreenState extends State<NotesScreen> {
   List<Note> _notes = [];
   bool _isLoading = true;
 
-  List<Note> get _visibleNotes => _notes;
+    String _query = '';
+
+  List<Note> get _visibleNotes {
+    final query = _query.trim().toLowerCase();
+    return _notes.where((note) {
+      return note.title.toLowerCase().contains(query) ||
+          note.body.toLowerCase().contains(query);
+    }).toList();
+  }
 
   @override
   void initState() {
