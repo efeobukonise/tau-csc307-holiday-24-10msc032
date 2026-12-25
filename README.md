@@ -9,3 +9,7 @@
 ## App 1: Student Digital ID
 
 <img src="app1_profile_card/screenshots/light.png" width="250"> <img src="app1_profile_card/screenshots/dark.png" width="250">
+
+## App 2: Unit and CGPA Calculator
+
+<img src="app2_unit_converter/screenshots/converter.png" width="250"> <img src="app2_unit_converter/screenshots/cgpa.png" width="250">
